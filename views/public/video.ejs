@@ -1,0 +1,53 @@
+<div class="video-player-page">
+    <div class="main-video-container">
+        <video id="my-video" class="video-js vjs-big-play-centered" controls preload="auto" width="640" height="360" data-setup='{}'>
+            <source src="https://customer-m033xwndxc006494.cloudflarestream.com/<%= video.id %>/manifest/video.m3u8" type="application/x-mpegURL">
+            <p class="vjs-no-js">
+                Pour visionner cette vidéo, veuillez activer JavaScript.
+            </p>
+        </video>
+
+        <div class="video-details">
+            <h2><%= video.title %></h2>
+            <div class="video-actions">
+                <span class="views-count"><%= video.views %> vues</span>
+                <div class="votes">
+                    <button id="likeBtn" data-id="<%= video.id %>">👍 <span id="likesCount"><%= video.likes %></span></button>
+                    <button id="dislikeBtn" data-id="<%= video.id %>">👎 <span id="dislikesCount"><%= video.dislikes %></span></button>
+                </div>
+            </div>
+            <p class="category-tag">Catégorie : <strong><%= video.category %></strong></p>
+        </div>
+    </div>
+
+    <div class="related-videos">
+        <h3>Recommandations (Même catégorie)</h3>
+        <div class="side-grid">
+            <% if (relatedVideos.length === 0) { %>
+                <p>Pas d'autres vidéos dans cette catégorie.</p>
+            <% } else { %>
+                <% relatedVideos.forEach(v => { %>
+                    <div class="side-video-card">
+                        <a href="/video/<%= v.id %>">
+                            <img src="https://customer-m033xwndxc006494.cloudflarestream.com/<%= v.id %>/thumbnails/thumbnail.jpg?time=1s&height=90" alt="<%= v.title %>">
+                            <div class="side-info">
+                                <h4><%= v.title %></h4>
+                                <span><%= v.views %> vues</span>
+                            </div>
+                        </a>
+                    </div>
+                <% }) %>
+            <% } %>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Save to history
+    const history = JSON.parse(localStorage.getItem('videoHistory') || '[]');
+    const currentVideo = { id: '<%= video.id %>', title: '<%= video.title %>', category: '<%= video.category %>' };
+    const filteredHistory = history.filter(v => v.id !== currentVideo.id);
+    filteredHistory.unshift(currentVideo);
+    if (filteredHistory.length > 30) filteredHistory.pop();
+    localStorage.setItem('videoHistory', JSON.stringify(filteredHistory));
+</script>
