@@ -1,0 +1,35 @@
+<div class="categories-page">
+    <h2>Gestion des Catégories</h2>
+    <form action="/admin/categories" method="POST" class="admin-form">
+        <input type="text" name="name" placeholder="Nom de la catégorie" required>
+        <label><input type="checkbox" name="isTopCategory"> Top Catégorie</label>
+        <label><input type="checkbox" name="isInMenu"> Ajouter au menu</label>
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <table class="admin-table">
+        <thead>
+            <tr>
+                <th>Nom</th>
+                <th>Top</th>
+                <th>Menu</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% categories.forEach(cat => { %>
+                <tr>
+                    <td><%= cat.name %></td>
+                    <td><%= cat.isTopCategory ? 'Oui' : 'Non' %></td>
+                    <td><%= cat.isInMenu ? 'Oui' : 'Non' %></td>
+                    <td>
+                        <form action="/admin/categories/delete" method="POST" style="display:inline;">
+                            <input type="hidden" name="id" value="<%= cat.id %>">
+                            <button type="submit" class="delete-btn">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</div>

@@ -1,0 +1,22 @@
+<div class="upload-page">
+    <h2>Ajouter une Vidéo</h2>
+    <form id="uploadForm" class="admin-form">
+        <input type="text" name="title" id="title" placeholder="Titre de la vidéo" required>
+        <select name="category" id="category" required>
+            <option value="">Sélectionner une catégorie</option>
+            <% categories.forEach(cat => { %>
+                <option value="<%= cat.name %>"><%= cat.name %></option>
+            <% }) %>
+        </select>
+        <input type="text" name="tags" id="tags" placeholder="Tags (séparés par des virgules)">
+        <input type="file" name="video" id="videoFile" accept="video/*" required>
+        <button type="submit">Téléverser</button>
+    </form>
+    <div id="progressContainer" style="display:none; margin-top: 20px;">
+        <div class="progress-bar">
+            <div id="progressBarFill" style="width: 0%;"></div>
+        </div>
+        <p id="progressStatus">Téléchargement en cours... 0%</p>
+    </div>
+</div>
+<script src="/js/upload.js"></script>

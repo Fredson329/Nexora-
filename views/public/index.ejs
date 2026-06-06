@@ -1,0 +1,23 @@
+<div class="content-container">
+    <h2 class="section-title">
+        <%= activeCategory ? 'Catégorie : ' + activeCategory : 'Toutes les Vidéos' %>
+    </h2>
+
+    <div id="videoGrid" class="video-grid">
+        <% if (videos.length === 0) { %>
+            <p class="empty-msg">Aucune vidéo disponible pour le moment.</p>
+        <% } else { %>
+            <% videos.forEach(video => { %>
+                <div class="video-card" data-title="<%= video.title.toLowerCase() %>">
+                    <a href="/video/<%= video.id %>">
+                        <div class="thumbnail-placeholder">
+                            <img src="https://customer-m033xwndxc006494.cloudflarestream.com/<%= video.id %>/thumbnails/thumbnail.jpg?time=1s&height=180" alt="<%= video.title %>">
+                        </div>
+                        <h3><%= video.title %></h3>
+                        <p class="video-meta"><%= video.views %> vues • <%= video.category %></p>
+                    </a>
+                </div>
+            <% }) %>
+        <% } %>
+    </div>
+</div>
